@@ -13,6 +13,9 @@ export function Nav() {
         <Link className="tab" href="/blog">
           글 목록
         </Link>
+        <Link className="tab" href="/work">
+          작업
+        </Link>
         <Link className="tab" href="/about">
           소개
         </Link>
