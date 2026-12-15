@@ -43,7 +43,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <p className="wd-lead wd-rise">{p.intro}</p>
         <dl className="wd-meta wd-rise">
           <div><dt>프로젝트</dt><dd>{p.title}</dd></div>
-          <div><dt>맡은 일</dt><dd>{p.roles.map((r) => <span key={r}>{r}</span>)}</dd></div>
+          <div><dt>내가 내린 결정</dt><dd>{p.roles.map((r) => <span key={r}>{r}</span>)}</dd></div>
           <div><dt>분류</dt><dd>{p.cat}</dd></div>
           <div><dt>연도 · 상태</dt><dd>{p.year} · {p.status}</dd></div>
           {p.link && (
@@ -60,7 +60,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       <section className="wd-pair wd-band">
         <div className="wd-rise"><h2>문제</h2><p>{p.problem}</p></div>
-        <div className="wd-rise"><h2>해결</h2><p>{p.solution}</p></div>
+        <div className="wd-rise"><h2>결정과 근거</h2><p>{p.solution}</p></div>
       </section>
 
       <Art className="wd-wide" svg={artSvg(p.art)} />

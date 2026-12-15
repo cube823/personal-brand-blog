@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 const SITE_URL = "https://cubenote.xyz";
 const SITE_TITLE = "CUBE NOTE";
 const SITE_DESCRIPTION =
-  "이더리움에서 가장 쓰기 좋은 경험을 만드는 빌더. DApp UX 분석, 빌드 로그, 온체인 학습 기록.";
+  "문제를 정의하고 결정을 내려 끝까지 만드는 프로덕트 엔지니어. 제품, 회고, 리뷰를 씁니다.";
 
 export function GET() {
   const sorted = [...posts].sort(
