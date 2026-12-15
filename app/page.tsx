@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { posts, CATEGORY_LABELS } from "@/lib/posts";
 import { Nav } from "@/app/components/nav";
+import { getProject } from "@/lib/work";
+
+const caseStudy = getProject("keeper-bot")!;
 
 export default function Page() {
   const latestPosts = [...posts]
@@ -45,48 +48,40 @@ export default function Page() {
       <section className="mt-6 space-y-4 md:mt-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-2xl font-bold tracking-tight text-[#101828] md:text-3xl">
-            Case Study: keeper-bot
+            Case Study: {caseStudy.title}
           </h2>
-          <span className="chip">문제-판단-실행-검증</span>
+          <Link className="chip" href={`/work/${caseStudy.slug}`}>
+            문제 → 결정 → 결과
+          </Link>
         </div>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-3">
           <article className="post-card">
             <div className="card-band" />
             <div className="space-y-3 p-5">
               <p className="text-label">문제</p>
-              <p className="text-sm leading-6 text-[var(--muted)]">
-                청산 가능 포지션은 짧게 열리고, 감으로 진입하면 수수료만 태우기 쉽습니다.
-                시장을 읽는 속도보다 의사결정 구조가 먼저 필요했습니다.
-              </p>
+              <p className="text-sm leading-6 text-[var(--muted)]">{caseStudy.problem}</p>
             </div>
           </article>
           <article className="post-card">
             <div className="card-band" />
             <div className="space-y-3 p-5">
-              <p className="text-label">판단</p>
-              <p className="text-sm leading-6 text-[var(--muted)]">
-                기회를 찾는 로직과 실행 로직을 분리하고, 포지션 위험도를 티어로 나눠 추적 비용을
-                제어했습니다. 핵심은 빠른 반응보다 일관된 기준이었습니다.
-              </p>
+              <p className="text-label">내 결정</p>
+              <div className="flex flex-wrap gap-2">
+                {caseStudy.roles.map((r) => (
+                  <span key={r} className="chip">{r}</span>
+                ))}
+              </div>
+              <p className="text-sm leading-6 text-[var(--muted)]">{caseStudy.solution}</p>
             </div>
           </article>
           <article className="post-card">
             <div className="card-band" />
             <div className="space-y-3 p-5">
-              <p className="text-label">실행</p>
+              <p className="text-label">결과</p>
+              {/* ponytail: 실측 수치만 쓴다. keeper-bot 레포 test/ 기준(2026-12-15 셈) */}
               <p className="text-sm leading-6 text-[var(--muted)]">
-                오프체인에서는 수익성 계산과 시뮬레이션을, 온체인에서는 플래시론 기반 청산을
-                담당하게 구성해 실패 비용을 낮췄습니다.
-              </p>
-            </div>
-          </article>
-          <article className="post-card">
-            <div className="card-band" />
-            <div className="space-y-3 p-5">
-              <p className="text-label">검증</p>
-              <p className="text-sm leading-6 text-[var(--muted)]">
-                단위 테스트와 포크 통합 테스트 시나리오를 분리해 정상 흐름과 리스크 시나리오를
-                모두 확인했습니다. 코드보다 운영 가능성을 먼저 점검했습니다.
+                컨트랙트 단위 테스트 10개, Arbitrum 메인넷 포크 통합 테스트 16개를 작성했습니다.
+                메인넷에서 실제로 청산한 기록은 아직 없습니다.
               </p>
             </div>
           </article>
