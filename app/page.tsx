@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { posts } from "@/lib/posts";
+import { posts, CATEGORY_LABELS } from "@/lib/posts";
+import { Nav } from "@/app/components/nav";
 
 export default function Page() {
   const latestPosts = [...posts]
@@ -8,28 +9,18 @@ export default function Page() {
 
   return (
     <main className="page-shell min-h-screen py-8 md:py-14">
-      <header className="top-nav rise-in">
-        <Link className="text-xl font-extrabold tracking-tight text-[#03c75a]" href="/">
-          CUBE NOTE
-        </Link>
-        <div className="nav-tabs">
-          <span className="tab tab-active">전체 콘텐츠</span>
-          <span className="tab">이더리움</span>
-          <span className="tab">인문학</span>
-          <span className="tab">비즈니스</span>
-        </div>
-      </header>
+      <Nav />
 
       <section className="surface rise-in p-7 md:p-10">
         <p className="text-label">Personal Brief</p>
         <h1 className="display-title mt-3 text-4xl text-[#101828] md:text-6xl">
-          숫자와 사람 사이의 간격을
+          이더리움에서 가장 쓰기 좋은
           <br />
-          작게 만드는 빌더입니다.
+          경험을 만드는 빌더입니다.
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)] md:text-lg">
-          프로토콜의 메커니즘을 해석하고, 사용자가 실제로 움직일 수 있는 흐름으로 번역합니다.
-          불확실한 시장에서는 화려한 설명보다 검증 가능한 실행이 중요하다고 믿습니다.
+          DApp의 복잡한 메커니즘을 사용자가 자연스럽게 따라갈 수 있는 흐름으로 만듭니다.
+          온보딩 UX에 집중하며, 빌드하고 공유하고 반복합니다.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link className="primary-button" href="/blog">
@@ -46,7 +37,7 @@ export default function Page() {
           className="search-box"
           type="text"
           readOnly
-          value="관심 주제를 찾아보세요: 온보딩, 신뢰, 실행 루프..."
+          value="관심 주제를 찾아보세요: DApp UX, 온보딩, 빌드 로그..."
           aria-label="search"
         />
       </section>
@@ -119,6 +110,7 @@ export default function Page() {
               <div className="card-band" />
               <div className="p-5">
               <p className="text-xs tracking-wide text-[var(--muted)]">{post.publishedAt}</p>
+              <span className="text-xs font-medium text-[var(--accent)]">{CATEGORY_LABELS[post.category]}</span>
               <Link
                 className="mt-3 block text-xl font-semibold leading-tight text-[#101828] transition-colors hover:text-[var(--accent)]"
                 href={`/blog/${post.slug}`}

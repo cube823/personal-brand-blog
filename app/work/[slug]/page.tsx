@@ -1,0 +1,94 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getProject, projects } from "@/lib/work";
+import { artSvg } from "@/lib/work-art";
+import { WorkHeader } from "../work-header";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const p = getProject((await params).slug);
+  return p ? { title: `${p.title} | Work`, description: p.intro } : {};
+}
+
+const Art = ({ svg, className }: { svg: string; className: string }) => (
+  <div className={className} dangerouslySetInnerHTML={{ __html: svg }} />
+);
+
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const p = getProject(slug);
+  if (!p) notFound();
+  const i = projects.indexOf(p);
+  const next = projects[(i + 1) % projects.length];
+  const linkLabel = p.link?.includes("github.com") ? "저장소 보기" : "서비스 열기";
+
+  return (
+    <article className="wd">
+      <section className="wd-hero">
+        <Art className="wd-hero-art" svg={artSvg(p.art, p.zoom)} />
+        <WorkHeader />
+        <div className="wd-hero-text">
+          <h1><span>{p.title}</span></h1>
+          <p><span>{p.sub}</span></p>
+        </div>
+      </section>
+
+      <section className="wd-intro wd-band">
+        <p className="wd-lead wd-rise">{p.intro}</p>
+        <dl className="wd-meta wd-rise">
+          <div><dt>프로젝트</dt><dd>{p.title}</dd></div>
+          <div><dt>맡은 일</dt><dd>{p.roles.map((r) => <span key={r}>{r}</span>)}</dd></div>
+          <div><dt>분류</dt><dd>{p.cat}</dd></div>
+          <div><dt>연도 · 상태</dt><dd>{p.year} · {p.status}</dd></div>
+          {p.link && (
+            <div><dt>링크</dt><dd><a className="wd-link" href={p.link} target="_blank" rel="noreferrer">{linkLabel} ↗</a></dd></div>
+          )}
+        </dl>
+      </section>
+
+      <section className="wd-words wd-band" aria-label={p.words.join(" ")}>
+        {p.words.map((w, k) => (
+          <span key={w} className="wd-word" style={{ marginLeft: `${k * 12}vw` }}>{w}</span>
+        ))}
+      </section>
+
+      <section className="wd-pair wd-band">
+        <div className="wd-rise"><h2>문제</h2><p>{p.problem}</p></div>
+        <div className="wd-rise"><h2>해결</h2><p>{p.solution}</p></div>
+      </section>
+
+      <Art className="wd-wide" svg={artSvg(p.art)} />
+
+      {p.features.map((f, k) => (
+        <section key={f.title} className={`wd-feat wd-band${k % 2 ? " is-flip" : ""}`}>
+          <div className="wd-feat-text wd-rise">
+            <span className="wd-idx">{String(k + 1).padStart(2, "0")}</span>
+            <h2>{f.title}</h2>
+            <p>{f.text}</p>
+          </div>
+          <Art className="wd-feat-art" svg={artSvg(p.art, f.crop)} />
+        </section>
+      ))}
+
+      <section className="wd-stack wd-band">
+        <h2>만든 재료</h2>
+        <ul>
+          {p.stack.map((s) => <li key={s} className="wd-rise">{s}</li>)}
+        </ul>
+      </section>
+
+      <Link className="wd-next" href={`/work/${next.slug}`}>
+        <Art className="wd-next-art" svg={artSvg(next.art, next.zoom)} />
+        <span className="wd-next-label">다음 프로젝트</span>
+        <span className="wd-next-title">{next.title}</span>
+        <span className="wd-next-sub">{next.sub}</span>
+      </Link>
+    </article>
+  );
+}

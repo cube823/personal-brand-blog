@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPostBySlug, posts } from "@/lib/posts";
+import { Nav } from "@/app/components/nav";
 
 type BlogDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -22,14 +23,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
   return (
     <main className="page-shell min-h-screen py-8 md:py-14">
-      <header className="top-nav rise-in">
-        <Link className="text-xl font-extrabold tracking-tight text-[#03c75a]" href="/">
-          CUBE NOTE
-        </Link>
-        <Link className="chip" href="/blog">
-          목록으로
-        </Link>
-      </header>
+      <Nav />
 
       <article className="surface rise-in p-7 md:p-11">
         <div className="card-band -mx-7 -mt-7 mb-7 md:-mx-11 md:-mt-11 md:mb-10" />

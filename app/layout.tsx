@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Ethereum Product Builder | Cube",
+  title: "CUBE NOTE | Ethereum DApp UX Builder",
   description:
-    "경영학과 인문학 기반의 프론트엔드 개발자. 이더리움 생태계에서 사람과 기술, 비즈니스를 연결하는 실행 기록.",
+    "이더리움에서 가장 쓰기 좋은 경험을 만드는 빌더. DApp UX 분석, 빌드 로그, 온체인 학습 기록.",
+  alternates: {
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
+  },
 };
 
 export default function RootLayout({
