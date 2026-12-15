@@ -23,6 +23,9 @@ export function WorkSlider({ items }: { items: Item[] }) {
     const all = q<HTMLElement>(".wk-all");
     const strip = q<HTMLElement>(".wk-strip");
     const cursor = q<HTMLElement>(".wk-cur");
+    const live = q<HTMLElement>(".wk-sr");
+    // WHY: Firefox 마우스 휠은 줄 단위(deltaMode 1)로 와서 픽셀로 바꾸지 않으면 임계값에 못 닿는다.
+    const px = (e: WheelEvent) => (e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY);
     const N = items.length;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timers: number[] = [];
@@ -55,7 +58,7 @@ export function WorkSlider({ items }: { items: Item[] }) {
       layer.style.transition = `clip-path 1.2s var(--wk-e) ${delay}s`;
       layer.style.clipPath = "inset(0 0 0 0)";
       art.style.transition = `transform 1.6s var(--wk-e) ${delay}s`;
-      art.style.transform = "none";
+      art.style.transform = "";
     };
 
     const go = (target: number, d?: number) => {
@@ -69,6 +72,7 @@ export function WorkSlider({ items }: { items: Item[] }) {
       wipe(bgs, n, o, dir, 0);
       wipe(cards, n, o, dir, 0.1);
       titles.forEach((t, i) => (t.className = "wk-t" + (i === n ? " is-cur" : i === o ? " is-old" : "")));
+      live.textContent = `${items[n].title} — ${items[n].sub}`;
       num.style.transform = `translateY(${dir * 100}%)`;
       timers.push(
         window.setTimeout(() => {
@@ -107,10 +111,15 @@ export function WorkSlider({ items }: { items: Item[] }) {
     let lastWheel = 0;
     const onWheel = (e: WheelEvent) => {
       if (overlay()) return;
+      // WHY: 트랙패드 관성 스크롤이 전환 중에 쌓이면 끝나자마자 여러 장이 넘어간다.
+      if (busy) {
+        acc = 0;
+        return;
+      }
       const t = performance.now();
       if (t - lastWheel > 220) acc = 0;
       lastWheel = t;
-      acc += e.deltaY;
+      acc += px(e);
       if (Math.abs(acc) > 40 && !busy) {
         const s = Math.sign(acc);
         go(cur + s, s);
@@ -127,7 +136,8 @@ export function WorkSlider({ items }: { items: Item[] }) {
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") return closeAll();
-      if (overlay()) return;
+      if (overlay() || e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) return;
+      if (e.key === " " && (e.target as Element).closest("button, a, [role=link]")) return;
       if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key)) {
         e.preventDefault();
         go(cur + 1, 1);
@@ -145,7 +155,7 @@ export function WorkSlider({ items }: { items: Item[] }) {
       cursor.textContent = hit?.classList.contains("wk-cards") ? "자세히" : "보기";
     };
     const onStripWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) strip.scrollLeft += e.deltaY;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) strip.scrollLeft += px(e);
     };
     const onStripClick = (e: MouseEvent) => {
       const b = (e.target as Element).closest<HTMLElement>(".wk-it");
@@ -205,7 +215,8 @@ export function WorkSlider({ items }: { items: Item[] }) {
           <div key={p.slug} className="wk-l" dangerouslySetInnerHTML={{ __html: p.card }} />
         ))}
       </div>
-      <div className="wk-titles" aria-live="polite">
+      <p className="wk-sr" aria-live="polite" />
+      <div className="wk-titles" aria-hidden="true">
         {items.map((p) => (
           <div key={p.slug} className="wk-t">
             <h2><span>{p.title}</span></h2>
