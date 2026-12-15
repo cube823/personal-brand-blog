@@ -4,7 +4,7 @@ import { posts } from "@/lib/posts";
 
 export const metadata = {
   title: "Blog | CUBE NOTE",
-  description: "DApp UX 분석, 빌드 로그, 온체인 학습 기록",
+  description: "제품, 회고, 리뷰",
 };
 
 export default function BlogListPage() {

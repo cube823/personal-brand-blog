@@ -20,7 +20,8 @@ export type Project = {
   features: Feature[];
 };
 
-const SOLO = ["기획", "디자인", "개발"];
+const SOLO = ["기획", "디자인", "프론트"];
+const WITH_SERVER = ["기획", "디자인", "백엔드", "프론트"];
 
 export const projects: Project[] = [
   {
@@ -57,7 +58,7 @@ export const projects: Project[] = [
     art: "alarm",
     zoom: "95 105 210 170",
     stack: ["Flutter", "AlarmKit (iOS)", "AlarmManager (Android)", "Vercel"],
-    roles: SOLO,
+    roles: WITH_SERVER,
     link: "https://github.com/cube823/super-alarm",
     intro:
       "일어나는 소리를 내가 만듭니다. 음악과 AI 변주, 눈이 번쩍 뜨이는 문구, 내 목소리를 섞어 나만의 알람을 만드는 앱입니다.",
@@ -81,7 +82,7 @@ export const projects: Project[] = [
     art: "mass",
     zoom: "50 90 300 260",
     stack: ["Three.js", "실시간 서버", "YouTube 임베드"],
-    roles: SOLO,
+    roles: WITH_SERVER,
     intro:
       "매주 성당에 못 가는 신자가 함께 기도하는 자리입니다. 웹 3D 성당에 세례명으로 들어가 같은 미사 영상을 같은 시각에 봅니다.",
     words: ["함께", "같은 시각에", "기도한다"],
@@ -104,7 +105,7 @@ export const projects: Project[] = [
     art: "apt",
     zoom: "0 120 400 230",
     stack: ["Python", "Streamlit", "GitHub Actions", "공공데이터 API"],
-    roles: SOLO,
+    roles: WITH_SERVER,
     link: "https://seoul-apt-rank-rzowodicn2qd2cf8u9q3qb.streamlit.app/",
     intro:
       "500세대 이상, 용적률 260% 이하, 역 도보권 단지만 골라 가격 추이를 봅니다. 시장 국면별 추천과 대출 한도 계산까지 한 곳에 모았습니다.",
@@ -128,7 +129,7 @@ export const projects: Project[] = [
     art: "nanum",
     zoom: "20 130 360 210",
     stack: ["Next.js", "PostgreSQL", "pnpm 모노레포"],
-    roles: SOLO,
+    roles: WITH_SERVER,
     link: "https://nanum-gotgan.vercel.app",
     intro: "서울시 청년공간과 센터끼리 쓰고 남은 소모품을 나누는 서비스입니다.",
     words: ["남는 것을", "필요한 곳으로", "나눈다"],
@@ -149,7 +150,7 @@ export const projects: Project[] = [
     art: "keeper",
     zoom: "40 200 320 220",
     stack: ["TypeScript", "Solidity", "Aave V3", "Uniswap V3", "Arbitrum"],
-    roles: ["설계", "컨트랙트", "봇 개발"],
+    roles: ["기획", "백엔드"],
     link: "https://github.com/cube823/keeper-bot",
     intro:
       "Arbitrum에서 Health Factor가 1 아래로 떨어진 포지션을 찾아 플래시론으로 청산합니다. 초기 자본 없이 청산 보너스를 얻는 키퍼 봇입니다.",
@@ -215,7 +216,7 @@ export const projects: Project[] = [
     art: "mine",
     zoom: "40 110 320 220",
     stack: ["React", "Redux Toolkit", "Vite", "TypeScript"],
-    roles: ["개발"],
+    roles: ["프론트"],
     link: "https://github.com/cube823/mine-sweeper",
     intro: "윈도우 시절 그 지뢰찾기를 TypeScript로 다시 만들었습니다.",
     words: ["열고", "세고", "꽂는다"],

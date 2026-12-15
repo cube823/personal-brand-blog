@@ -14,17 +14,17 @@ export default function Page() {
       <section className="surface rise-in p-7 md:p-10">
         <p className="text-label">Personal Brief</p>
         <h1 className="display-title mt-3 text-4xl text-[#101828] md:text-6xl">
-          이더리움에서 가장 쓰기 좋은
+          문제를 정의하고 결정을 내려
           <br />
-          경험을 만드는 빌더입니다.
+          끝까지 만드는 사람입니다.
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-8 text-[var(--muted)] md:text-lg">
-          DApp의 복잡한 메커니즘을 사용자가 자연스럽게 따라갈 수 있는 흐름으로 만듭니다.
-          온보딩 UX에 집중하며, 빌드하고 공유하고 반복합니다.
+          기획, 디자인, 백엔드, 프론트의 결정을 혼자 끝까지 지고 만드는 프로덕트 엔지니어입니다.
+          무엇을 왜 그렇게 정했는지 기록합니다.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link className="primary-button" href="/blog">
-            기록 보러가기
+            글 보러가기
           </Link>
           <a className="ghost-button" href="mailto:hello@example.com">
             대화하기
@@ -37,7 +37,7 @@ export default function Page() {
           className="search-box"
           type="text"
           readOnly
-          value="관심 주제를 찾아보세요: DApp UX, 온보딩, 빌드 로그..."
+          value="관심 주제를 찾아보세요: 제품, 회고, 리뷰..."
           aria-label="search"
         />
       </section>

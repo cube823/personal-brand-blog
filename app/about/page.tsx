@@ -2,7 +2,7 @@ import { Nav } from "@/app/components/nav";
 
 export const metadata = {
   title: "About | CUBE NOTE",
-  description: "이더리움에서 가장 쓰기 좋은 경험을 만드는 빌더, Cube에 대해.",
+  description: "문제를 정의하고 결정을 내려 끝까지 만드는 프로덕트 엔지니어, Cube에 대해.",
 };
 
 export default function AboutPage() {
@@ -12,16 +12,16 @@ export default function AboutPage() {
       <article className="surface rise-in p-7 md:p-11">
         <p className="text-label">About</p>
         <h1 className="display-title mt-4 text-4xl text-[#101828] md:text-5xl">
-          이더리움에서 가장 쓰기 좋은
+          문제를 정의하고 결정을 내려
           <br />
-          경험을 만드는 빌더입니다.
+          끝까지 만드는 사람입니다.
         </h1>
 
         <div className="mt-8 space-y-6 text-lg leading-9 text-[#1f2937]">
           <p>
-            프론트엔드 개발자로서 이더리움 생태계에서 사용자가 실제로 쓸 수 있는
-            제품을 만듭니다. 대부분의 DApp이 기능은 갖추고 있지만 사용성이
-            떨어지는 문제에 주목하고, 온보딩 UX를 개선하는 데 집중하고 있습니다.
+            프로덕트 엔지니어로서 기획, 디자인, 백엔드, 프론트의 결정을 혼자
+            끝까지 지고 제품을 만듭니다. 기능이 있는 것보다 사용자가 실제로 쓸 수
+            있는 것이 중요하다고 생각하고, 문제를 정의하는 일부터 직접 합니다.
           </p>
           <p>
             경영학과 인문학을 공부한 배경 위에, 기술과 사람, 비즈니스를 연결하는
@@ -29,8 +29,8 @@ export default function AboutPage() {
             자연스럽게 할 수 있는 흐름을 더 중요하게 생각합니다.
           </p>
           <p>
-            이 블로그에는 DApp UX 분석, 프로덕트 빌딩 과정, 온체인 기술 학습
-            기록을 남기고 있습니다. 직접 해보고, 공유하고, 피드백 받고, 반복하는
+            이 블로그에는 제품의 기획·디자인·기술 결정, 회고, 책·영화·제품 리뷰를
+            남기고 있습니다. 직접 해보고, 공유하고, 피드백 받고, 반복하는
             것이 저의 방식입니다.
           </p>
         </div>
@@ -38,9 +38,9 @@ export default function AboutPage() {
         <section className="mt-10 border-t border-[var(--line)] pt-8">
           <h2 className="text-xl font-bold text-[#101828]">지금 하고 있는 것</h2>
           <ul className="mt-4 space-y-3 text-base leading-7 text-[var(--muted)]">
-            <li>이더리움 DApp 온보딩 UX 분석 및 개선 프로젝트</li>
-            <li>viem/wagmi 기반 온체인 프론트엔드 개발</li>
-            <li>주 1회 블로그 발행 (UX 분석, 빌드 로그, 학습 기록)</li>
+            <li>개인 프로젝트를 기획부터 배포까지 혼자 만들기 (작업 페이지 참고)</li>
+            <li>결정 기록을 남기고 글로 발행하기</li>
+            <li>주 1회 블로그 발행 (제품, 회고, 리뷰)</li>
           </ul>
         </section>
 

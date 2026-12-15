@@ -23,9 +23,9 @@ export function CategoryFilter({ posts }: { posts: FilterablePost[] }) {
 
   const categories: Array<{ key: Category | "all"; label: string }> = [
     { key: "all", label: "전체" },
-    { key: "ux-analysis", label: CATEGORY_LABELS["ux-analysis"] },
-    { key: "build-log", label: CATEGORY_LABELS["build-log"] },
-    { key: "learning", label: CATEGORY_LABELS["learning"] },
+    { key: "product", label: CATEGORY_LABELS["product"] },
+    { key: "retro", label: CATEGORY_LABELS["retro"] },
+    { key: "review", label: CATEGORY_LABELS["review"] },
   ];
 
   return (
