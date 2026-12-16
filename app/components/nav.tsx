@@ -13,7 +13,7 @@ export function Nav() {
         <Link className="tab" href="/blog">
           글 목록
         </Link>
-        <Link className="tab" href="/work">
+        <Link className="tab" href="/">
           작업
         </Link>
         <Link className="tab" href="/about">
