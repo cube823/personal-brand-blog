@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { WorkHeader } from "./work-header";
 
-type Item = { slug: string; title: string; sub: string; bg: string; card: string; thumb: string };
+type Item = { slug: string; title: string; sub: string; site?: string; bg: string; card: string; thumb: string };
 
 const pad = (i: number) => String(i + 1).padStart(2, "0");
 
@@ -71,7 +71,10 @@ export function WorkSlider({ items }: { items: Item[] }) {
       el.dataset.cur = String(n);
       wipe(bgs, n, o, dir, 0);
       wipe(cards, n, o, dir, 0.1);
-      titles.forEach((t, i) => (t.className = "wk-t" + (i === n ? " is-cur" : i === o ? " is-old" : "")));
+      titles.forEach((t, i) => {
+        t.className = "wk-t" + (i === n ? " is-cur" : i === o ? " is-old" : "");
+        t.inert = i !== n; // 지금 장면의 '사이트 열기'만 누르고 포커스할 수 있다
+      });
       live.textContent = `${items[n].title} — ${items[n].sub}`;
       num.style.transform = `translateY(${dir * 100}%)`;
       timers.push(
@@ -216,11 +219,18 @@ export function WorkSlider({ items }: { items: Item[] }) {
         ))}
       </div>
       <p className="wk-sr" aria-live="polite" />
-      <div className="wk-titles" aria-hidden="true">
+      <div className="wk-titles">
         {items.map((p) => (
-          <div key={p.slug} className="wk-t">
-            <h2><span>{p.title}</span></h2>
-            <p><span>{p.sub}</span></p>
+          <div key={p.slug} className="wk-t" inert>
+            <h2 aria-hidden="true"><span>{p.title}</span></h2>
+            <p aria-hidden="true"><span>{p.sub}</span></p>
+            {p.site && (
+              <p className="wk-go">
+                <a href={p.site} target="_blank" rel="noreferrer" aria-label={`${p.title} 사이트 열기`}>
+                  <span>사이트 열기 ↗</span>
+                </a>
+              </p>
+            )}
           </div>
         ))}
       </div>

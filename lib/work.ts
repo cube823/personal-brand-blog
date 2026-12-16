@@ -12,7 +12,10 @@ export type Project = {
   zoom: string;
   stack: string[];
   roles: string[];
-  link?: string;
+  /** 누구나 열 수 있는 실제 서비스 주소 */
+  site?: string;
+  /** 공개 저장소 (비공개 저장소는 방문자에게 404라 넣지 않는다) */
+  repo?: string;
   intro: string;
   words: [string, string, string];
   problem: string;
@@ -35,7 +38,7 @@ export const projects: Project[] = [
     zoom: "70 150 260 190",
     stack: ["HTML", "JavaScript", "AI 대전", "온라인 대전"],
     roles: SOLO,
-    link: "https://claude.ai/artifact/Defw2fJEYLnZD1Jgbj3wcR",
+    site: "https://claude.ai/artifact/Defw2fJEYLnZD1Jgbj3wcR",
     intro:
       "말을 움직이고 벽을 세워 내 영역을 가두는 보드게임. 방송에서 본 규칙을 웹에서 친구와 바로 둘 수 있게 옮겼습니다.",
     words: ["움직이고", "세우고", "가둔다"],
@@ -59,7 +62,6 @@ export const projects: Project[] = [
     zoom: "95 105 210 170",
     stack: ["Flutter", "AlarmKit (iOS)", "AlarmManager (Android)", "Vercel"],
     roles: WITH_SERVER,
-    link: "https://github.com/cube823/super-alarm",
     intro:
       "일어나는 소리를 내가 만듭니다. 음악과 AI 변주, 눈이 번쩍 뜨이는 문구, 내 목소리를 섞어 나만의 알람을 만드는 앱입니다.",
     words: ["오늘", "개봉하는", "아침"],
@@ -106,7 +108,7 @@ export const projects: Project[] = [
     zoom: "0 120 400 230",
     stack: ["Python", "Streamlit", "GitHub Actions", "공공데이터 API"],
     roles: WITH_SERVER,
-    link: "https://seoul-apt-rank-rzowodicn2qd2cf8u9q3qb.streamlit.app/",
+    site: "https://seoul-apt-rank-rzowodicn2qd2cf8u9q3qb.streamlit.app/",
     intro:
       "500세대 이상, 용적률 260% 이하, 역 도보권 단지만 골라 가격 추이를 봅니다. 시장 국면별 추천과 대출 한도 계산까지 한 곳에 모았습니다.",
     words: ["같은 단지끼리", "비교한다", "매달"],
@@ -130,7 +132,8 @@ export const projects: Project[] = [
     zoom: "20 130 360 210",
     stack: ["Next.js", "PostgreSQL", "pnpm 모노레포"],
     roles: WITH_SERVER,
-    link: "https://nanum-gotgan.vercel.app",
+    site: "https://nanum-gotgan.vercel.app",
+    repo: "https://github.com/cube823/nanum-gotgan",
     intro: "서울시 청년공간과 센터끼리 쓰고 남은 소모품을 나누는 서비스입니다.",
     words: ["남는 것을", "필요한 곳으로", "나눈다"],
     problem: "청년공간마다 행사 뒤 남는 소모품이 생기지만, 다른 공간에 필요한지 알릴 통로가 없습니다.",
@@ -151,7 +154,6 @@ export const projects: Project[] = [
     zoom: "40 200 320 220",
     stack: ["TypeScript", "Solidity", "Aave V3", "Uniswap V3", "Arbitrum"],
     roles: ["기획", "백엔드"],
-    link: "https://github.com/cube823/keeper-bot",
     intro:
       "Arbitrum에서 Health Factor가 1 아래로 떨어진 포지션을 찾아 플래시론으로 청산합니다. 초기 자본 없이 청산 보너스를 얻는 키퍼 봇입니다.",
     words: ["찾고", "따져 보고", "청산한다"],
@@ -175,7 +177,8 @@ export const projects: Project[] = [
     zoom: "40 90 320 230",
     stack: ["Next.js", "TypeScript", "Cloudflare"],
     roles: SOLO,
-    link: "https://github.com/cube823/instinct-test",
+    site: "https://instinct-test.pages.dev",
+    repo: "https://github.com/cube823/instinct-test",
     intro: "20문항으로 생존 본능과 번식 본능의 균형을 재는 성격 테스트입니다.",
     words: ["생존", "번식", "그 사이"],
     problem: "바이럴 성격 테스트는 결과가 둘로만 갈리면 금방 질립니다.",
@@ -196,7 +199,7 @@ export const projects: Project[] = [
     zoom: "10 80 380 230",
     stack: ["React", "Vite", "Electron", "TypeScript"],
     roles: SOLO,
-    link: "https://github.com/cube823/dday-app",
+    repo: "https://github.com/cube823/dday-app",
     intro: "목표 퇴사일까지 남은 날, 그 전에 익힐 스킬 로드맵, 통장 런웨이를 한 화면에 모았습니다.",
     words: ["남은 날", "익힐 것", "버틸 돈"],
     problem: "퇴사 준비는 날짜, 공부, 돈이 따로 놉니다. 셋을 한 번에 봐야 지금 무엇이 부족한지 보입니다.",
@@ -217,7 +220,7 @@ export const projects: Project[] = [
     zoom: "40 110 320 220",
     stack: ["React", "Redux Toolkit", "Vite", "TypeScript"],
     roles: ["프론트"],
-    link: "https://github.com/cube823/mine-sweeper",
+    repo: "https://github.com/cube823/mine-sweeper",
     intro: "윈도우 시절 그 지뢰찾기를 TypeScript로 다시 만들었습니다.",
     words: ["열고", "세고", "꽂는다"],
     problem: "작은 게임이지만 판, 시간, 난이도, 깃발 수처럼 서로 얽힌 상태가 많습니다.",
@@ -238,7 +241,8 @@ export const projects: Project[] = [
     zoom: "40 90 340 260",
     stack: ["TypeScript", "서울 지하철 공공데이터"],
     roles: SOLO,
-    link: "https://github.com/cube823/fair-subway",
+    site: "https://fair-subway.vercel.app",
+    repo: "https://github.com/cube823/fair-subway",
     intro: "두 사람 이상이 만날 때, 서울 지하철로 모두에게 공평한 중간 역을 찾아 주는 앱을 구상했습니다.",
     words: ["어디서", "만날까", "공평하게"],
     problem: "약속 장소를 정할 때 지도의 중간 지점은 지하철로는 공평하지 않을 때가 많습니다.",

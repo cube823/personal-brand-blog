@@ -26,7 +26,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!p) notFound();
   const i = projects.indexOf(p);
   const next = projects[(i + 1) % projects.length];
-  const linkLabel = p.link?.includes("github.com") ? "저장소 보기" : "서비스 열기";
 
   return (
     <article className="wd">
@@ -36,6 +35,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="wd-hero-text">
           <h1><span>{p.title}</span></h1>
           <p><span>{p.sub}</span></p>
+          {p.site && (
+            <a className="wd-cta" href={p.site} target="_blank" rel="noreferrer">사이트 열기 ↗</a>
+          )}
         </div>
       </section>
 
@@ -46,8 +48,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div><dt>내가 내린 결정</dt><dd>{p.roles.map((r) => <span key={r}>{r}</span>)}</dd></div>
           <div><dt>분류</dt><dd>{p.cat}</dd></div>
           <div><dt>연도 · 상태</dt><dd>{p.year} · {p.status}</dd></div>
-          {p.link && (
-            <div><dt>링크</dt><dd><a className="wd-link" href={p.link} target="_blank" rel="noreferrer">{linkLabel} ↗</a></dd></div>
+          {p.site && (
+            <div><dt>사이트</dt><dd><a className="wd-link" href={p.site} target="_blank" rel="noreferrer">사이트 열기 ↗</a></dd></div>
+          )}
+          {p.repo && (
+            <div><dt>저장소</dt><dd><a className="wd-link" href={p.repo} target="_blank" rel="noreferrer">GitHub ↗</a></dd></div>
           )}
         </dl>
       </section>
