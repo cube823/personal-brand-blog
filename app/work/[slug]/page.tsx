@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProject, projects } from "@/lib/work";
+import { getProject, projects, type Shot } from "@/lib/work";
 import { artSvg } from "@/lib/work-art";
 import { WorkHeader } from "../work-header";
 
@@ -18,6 +18,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const Art = ({ svg, className }: { svg: string; className: string }) => (
   <div className={className} dangerouslySetInnerHTML={{ __html: svg }} />
+);
+
+// 실제 화면은 그림을 배경으로 깔고 그 위에 기기 틀로 얹는다.
+const Media = ({ className, svg, shots }: { className: string; svg: string; shots: Shot[] }) => (
+  <div className={`${className} wd-media`}>
+    <div className="wd-media-bg" dangerouslySetInnerHTML={{ __html: svg }} />
+    <div className="wd-shots">
+      {shots.map((s) => (
+        // eslint-disable-next-line @next/next/no-img-element -- 정적 export라 next/image 최적화를 쓰지 않는다
+        <img key={s.src} className={`wd-shot${s.phone ? " is-phone" : ""}`} src={s.src} alt={s.alt} loading="lazy" />
+      ))}
+    </div>
+  </div>
 );
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -68,7 +81,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="wd-rise"><h2>결정과 근거</h2><p>{p.solution}</p></div>
       </section>
 
-      <Art className="wd-wide" svg={artSvg(p.art)} />
+      {p.gallery ? (
+        <Media className="wd-wide" svg={artSvg(p.art)} shots={p.gallery} />
+      ) : (
+        <Art className="wd-wide" svg={artSvg(p.art)} />
+      )}
 
       {p.features.map((f, k) => (
         <section key={f.title} className={`wd-feat wd-band${k % 2 ? " is-flip" : ""}`}>
@@ -77,9 +94,24 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <h2>{f.title}</h2>
             <p>{f.text}</p>
           </div>
-          <Art className="wd-feat-art" svg={artSvg(p.art, f.crop)} />
+          {f.shot ? (
+            <Media className="wd-feat-art" svg={artSvg(p.art, f.crop)} shots={[f.shot]} />
+          ) : (
+            <Art className="wd-feat-art" svg={artSvg(p.art, f.crop)} />
+          )}
         </section>
       ))}
+
+      {(p.result || p.retro) && (
+        <section className="wd-pair wd-facts wd-band">
+          {p.result && (
+            <div className="wd-rise"><h2>결과</h2><ul>{p.result.map((t) => <li key={t}>{t}</li>)}</ul></div>
+          )}
+          {p.retro && (
+            <div className="wd-rise"><h2>돌아보며</h2><ul>{p.retro.map((t) => <li key={t}>{t}</li>)}</ul></div>
+          )}
+        </section>
+      )}
 
       <section className="wd-stack wd-band">
         <h2>만든 재료</h2>
