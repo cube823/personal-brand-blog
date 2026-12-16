@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import { Inter_Tight, Instrument_Serif } from "next/font/google";
-import "./work.css";
-
-const sans = Inter_Tight({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--wk-sans" });
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--wk-serif" });
+import { WkShell } from "./shell";
 
 export const metadata: Metadata = {
   title: "Work | CUBE NOTE",
@@ -11,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function WorkLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`wk ${sans.variable} ${serif.variable}`}>{children}</div>;
+  return <WkShell>{children}</WkShell>;
 }
