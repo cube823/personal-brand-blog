@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProject, projects } from "@/lib/work";
+import { getProject, projects, type Shot } from "@/lib/work";
 import { artSvg } from "@/lib/work-art";
 import { WorkHeader } from "../work-header";
 
@@ -20,13 +20,25 @@ const Art = ({ svg, className }: { svg: string; className: string }) => (
   <div className={className} dangerouslySetInnerHTML={{ __html: svg }} />
 );
 
+// 실제 화면은 그림을 배경으로 깔고 그 위에 기기 틀로 얹는다.
+const Media = ({ className, svg, shots }: { className: string; svg: string; shots: Shot[] }) => (
+  <div className={`${className} wd-media`}>
+    <div className="wd-media-bg" dangerouslySetInnerHTML={{ __html: svg }} />
+    <div className="wd-shots">
+      {shots.map((s) => (
+        // eslint-disable-next-line @next/next/no-img-element -- 정적 export라 next/image 최적화를 쓰지 않는다
+        <img key={s.src} className={`wd-shot${s.phone ? " is-phone" : ""}`} src={s.src} alt={s.alt} loading="lazy" />
+      ))}
+    </div>
+  </div>
+);
+
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) notFound();
   const i = projects.indexOf(p);
   const next = projects[(i + 1) % projects.length];
-  const linkLabel = p.link?.includes("github.com") ? "저장소 보기" : "서비스 열기";
 
   return (
     <article className="wd">
@@ -36,6 +48,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="wd-hero-text">
           <h1><span>{p.title}</span></h1>
           <p><span>{p.sub}</span></p>
+          {p.site && (
+            <a className="wd-cta" href={p.site} target="_blank" rel="noreferrer">사이트 열기 ↗</a>
+          )}
         </div>
       </section>
 
@@ -46,8 +61,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div><dt>내가 내린 결정</dt><dd>{p.roles.map((r) => <span key={r}>{r}</span>)}</dd></div>
           <div><dt>분류</dt><dd>{p.cat}</dd></div>
           <div><dt>연도 · 상태</dt><dd>{p.year} · {p.status}</dd></div>
-          {p.link && (
-            <div><dt>링크</dt><dd><a className="wd-link" href={p.link} target="_blank" rel="noreferrer">{linkLabel} ↗</a></dd></div>
+          {p.site && (
+            <div><dt>사이트</dt><dd><a className="wd-link" href={p.site} target="_blank" rel="noreferrer">사이트 열기 ↗</a></dd></div>
+          )}
+          {p.repo && (
+            <div><dt>저장소</dt><dd><a className="wd-link" href={p.repo} target="_blank" rel="noreferrer">GitHub ↗</a></dd></div>
           )}
         </dl>
       </section>
@@ -63,7 +81,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="wd-rise"><h2>결정과 근거</h2><p>{p.solution}</p></div>
       </section>
 
-      <Art className="wd-wide" svg={artSvg(p.art)} />
+      {p.gallery ? (
+        <Media className="wd-wide" svg={artSvg(p.art)} shots={p.gallery} />
+      ) : (
+        <Art className="wd-wide" svg={artSvg(p.art)} />
+      )}
 
       {p.features.map((f, k) => (
         <section key={f.title} className={`wd-feat wd-band${k % 2 ? " is-flip" : ""}`}>
@@ -72,9 +94,24 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <h2>{f.title}</h2>
             <p>{f.text}</p>
           </div>
-          <Art className="wd-feat-art" svg={artSvg(p.art, f.crop)} />
+          {f.shot ? (
+            <Media className="wd-feat-art" svg={artSvg(p.art, f.crop)} shots={[f.shot]} />
+          ) : (
+            <Art className="wd-feat-art" svg={artSvg(p.art, f.crop)} />
+          )}
         </section>
       ))}
+
+      {(p.result || p.retro) && (
+        <section className="wd-pair wd-facts wd-band">
+          {p.result && (
+            <div className="wd-rise"><h2>결과</h2><ul>{p.result.map((t) => <li key={t}>{t}</li>)}</ul></div>
+          )}
+          {p.retro && (
+            <div className="wd-rise"><h2>돌아보며</h2><ul>{p.retro.map((t) => <li key={t}>{t}</li>)}</ul></div>
+          )}
+        </section>
+      )}
 
       <section className="wd-stack wd-band">
         <h2>만든 재료</h2>

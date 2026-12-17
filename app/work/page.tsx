@@ -8,6 +8,7 @@ export default function WorkPage() {
     slug: p.slug,
     title: p.title,
     sub: p.sub,
+    site: p.site,
     bg: artSvg(p.art, p.zoom),
     card: artSvg(p.art),
     thumb: artSvg(p.art),
